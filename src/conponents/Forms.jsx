@@ -34,6 +34,7 @@ const Forms=() =>
         name=""
         id=""
         placeholder="enter title description..."
+      
       ></textarea>
      
   
@@ -67,6 +68,7 @@ const Forms=() =>
         <option value="high">high</option>
         <option value="medium">medium</option>
         <option value="low">low</option>
+        
       </select>
       <button
         type="submit"
