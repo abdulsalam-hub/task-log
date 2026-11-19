@@ -17,66 +17,82 @@ const Forms=() =>
     <form
       onSubmit={handleAddTasks}
       action=""
-      className="gap-y-3 bg-[rgba(255,255,255,0.39)] rounded-lg md:h-15 md:mt-3 flex flex-col md:flex-row  items-center md:justify-center md:gap-x-4 md:w-vw w-full "
+      className="gap-y-3 overflow-hidden bg-[rgba(255,255,255,0.39)] transition-all duration-700 ease-in-out rounded-lg   flex flex-col   items-center md:gap-y-4 sm:justify-between sm:px-2  w-full "
     >
-      <input
-        type="text"
-        value={title}
-        onChange={handleTitle}
-        required
-        placeholder="enter task title ..."
-        className="w-full h-10 bold outline-1 border-0 focus-within:border-none rounded md:h-full  capitalize  indent-2"
-      />
-      <textarea
-        value={description}
-        className="border outline-0 py-2 w-full rounded-lg h-12 md:h-full shadow-lg"
-        onChange={handleDescription}
-        name=""
-        id=""
-        placeholder="enter title description..."
-      
-      ></textarea>
-     
-  
+      <div className="w-full h-auto">
+        <label htmlFor="title" className="block font-semibold mb-1">
+          title :
+        </label>
+        <input
+          id="title"
+          type="text"
+          value={title}
+          onChange={handleTitle}
+          required
+          placeholder="enter task title ..."
+          className="w-full h-12  bold outline-1 border-0 focus-within:border-none rounded   capitalize  indent-2"
+        />
+      </div>
+      <div className="h-full w-full">
+        <label htmlFor="description" className="block font-semibold mb-1">
+          description :
+        </label>
+        <textarea
+          
+          value={description}
+          className="border outline-0  w-full resize-none rounded-lg h-12 shadow-lg"
+          onChange={handleDescription}
+          name=""
+          id="description"
+          placeholder="enter title description..."
+        ></textarea>
+      </div>
+
+      <div className="h-full w-full">
+        <label htmlFor="dueDate" className="mb-1 block font-semibold">
+          {" "}
+          targetDate :{" "}
+        </label>
         <input
           title="task end duration"
           value={dueDate}
           onChange={handleDueDate}
           type="date"
           name=""
-          id=""
+          id="dueDate"
           required
           placeholder="end date"
-          className="w-full cursor-pointer bold outline-1 rounded h-10 md:h-full capitalize  indent-2 "
+          className="w-full cursor-pointer bold outline-1 rounded h-12 capitalize  indent-2 "
         />
- 
-      <select
-        name=""
-        id=""
-        value={priority}
-        onChange={handlePriority}
-        className="w-full h-10 bold outline-1 rounded md:h-full bg-gray-300 capitalize cursor-pointer"
-      >
-        <option
-          value=""
-          className="disabled:text-white text-white"
-          disabled
-          aria-disabled
+      </div>
+
+      <div className="w-full h-full ">
+        <label htmlFor="priority" className="font-semibold mb-1 block">
+          priority :
+        </label>
+        <select
+          name=""
+          id="priority"
+          value={priority}
+          onChange={handlePriority}
+          className="w-full h-12 bold outline-1 rounded bg-gray-300 capitalize cursor-pointer"
         >
-          select a priority
-        </option>
-        <option value="high">high</option>
-        <option value="medium">medium</option>
-        <option value="low">low</option>
-        
-      </select>
-      <button
-        type="submit"
-        role="button"
-        className="cursor-pointer h-10 bg-gray-400 my-2 md:my-0 md:h-full px-3  rounded-lg font-bold capitalize min-w-30 hover:bg-slate-400"
-      >
-        add task
-      </button>
+          <optgroup label="select a priority">
+            <option value="high">high</option>
+            <option value="medium">medium</option>
+            <option value="low">low</option>
+          </optgroup>
+        </select>
+      </div>
+      <div className="h-full w-full ">
+        <button
+          type="submit"
+          role="button"
+          className="cursor-pointer h-15 my-3 bg-gray-400    px-3  rounded-lg font-bold capitalize min-w-30 w-full hover:bg-slate-400"
+        >
+          add task
+        </button>
+      </div>
     </form>
   );
 }

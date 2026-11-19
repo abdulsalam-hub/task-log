@@ -1,112 +1,122 @@
 import React from "react";
 import {TaskShare} from "./TaskShare";
-import {useState,useEffect} from "react";
+import {useState, useEffect} from "react";
 
-const TaskContext=({children}) =>
-{
-  const [task,setTask]=useState(() =>
-  {
-    const saved=window.localStorage.getItem("task");
-    return saved ? JSON.parse(saved):[];
+const TaskContext = ({children}) => {
+  const [task, setTask] = useState(() => {
+    const saved = window.localStorage.getItem("task");
+    return saved ? JSON.parse(saved) : [];
   });
-  const [title,setTitle]=useState("");
-  const [dueDate,setDueDate]=useState("");
+  const [title, setTitle] = useState("");
+  const [dueDate, setDueDate] = useState("");
   const [description, setDescription] = useState("");
-  const [priority,setPriority]=useState("high");
-  function handleTitle(ev)
-  {
+  const [priority, setPriority] = useState("high");
+  function handleTitle(ev) {
     setTitle(ev.target.value);
   }
-    function handleDescription(ev) {
-      setDescription(ev.target.value);
-    }
-  function handleDueDate(ev)
-  {
+  function handleDescription(ev) {
+    setDescription(ev.target.value);
+  }
+  function handleDueDate(ev) {
     setDueDate(ev.target.value);
   }
-  function handlePriority(ev)
-  {
+  function handlePriority(ev) {
     setPriority(ev.target.value);
   }
 
-  function handleAddTasks(ev)
-  {
-    const tasks={
-         id:new Date().getSeconds()
-,         title,
-         description,
-         createdDate: new Date().toISOString().slice(0,10),
-         dueDate,
-         completed: false,
-         priority
-       };
+  function handleAddTasks(ev) {
+    const tasks = {
+      id: new Date().getSeconds(),
+      title,
+      description,
+      createdDate: new Date().toISOString().slice(0, 10),
+      dueDate,
+      completed: false,
+      priority
+    };
     ev.preventDefault();
+    const nowDate = new Date(tasks.createdDate).setHours(0, 0, 0, 0);
+    const endDate = new Date(tasks.dueDate).setHours(0, 0, 0, 0);
+
     if(tasks.title=="") return;
-   setTask([tasks,...task]);
+  
+    if(nowDate>endDate) {
+      alert("targetDate cannot be less than present date.")
+      return;
+    };
+    setTask([tasks, ...task]);
     setTitle("");
     setDescription("");
     setPriority("high");
     setDueDate("");
-  };
-  function handleDelete(id)
-  {
- const filtered=task.filter((tasks) => ( tasks.id !== id  ));
-   const firm= window.confirm(`Are you sure to delete this task ?
+  }
+  function handleDelete(id) {
+    const filtered = task.filter((tasks) => tasks.id !== id);
+    const firm = window.confirm(`Are you sure to delete this task ?
     
-    deleted task cannot be undone.  `)
-    firm && setTask(filtered) ;
+    deleted task cannot be undone.  `);
+    firm && setTask(filtered);
   }
 
-  function handleComplete(id)
-  {
-    
-    const complete=task.map((tasks) =>
-{
-return tasks.id === id ? {...tasks, completed: !tasks.completed} : tasks;
-})
- 
-    setTask(complete)
+  function handleComplete(id) {
+    const complete = task.map((tasks) => {
+      return tasks.id === id ? {...tasks, completed: !tasks.completed} : tasks;
+    });
+
+    setTask(complete);
   }
-    useEffect(() =>
-    {
-      window.localStorage.setItem("task",JSON.stringify(task));
-    },[task]);
-   useEffect(() =>
-  {
-    const found=task.find((item) =>
-    {
-    return item.dueDate === item.createdDate;
-    })
-     
-    if (found) {
-      Notification.requestPermission().then((permission) => {
-        if (Notification.permission === "granted") {
-          new Notification(`Something was done to your tasks!`, {
-            body: " 🚀congratulation on your successful task added/completed! 🎉👏🏻",
-            icon: "src/assets/react.svg",
-            vibrate: [200, 100, 200]
-          });
-          Notification.onclick = () => {
-            window.location.href = "http://tasklog-place.vercel.app/taskplace";
-          };
-          console.log(permission);
-        } else {
-          alert("permission to send 'notification' not granted");
+  useEffect(() => {
+    window.localStorage.setItem("task", JSON.stringify(task));
+  }, [task]);
+  useEffect(() => {
+    function handleDate() {
+      const cont = new Date().toISOString().slice(0, 10);
+      const end = new Date(cont).setHours(0, 0, 0, 0);
+      task.find((item) => {
+        const due = new Date(item.dueDate).setHours(0, 0, 0, 0);
+        if (due < end) {
+          handleComplete(item.id);
         }
-      });
-      console.log(found , "they are equal")
-    }
-   },[task])
+           if (due == end) {
+             Notification.requestPermission().then((permission) => {
+               if (permission === "granted") {
+                 new Notification(
+                   `TASK LOG
+          Something was done to your tasks!`,
+                   {
+                     body: " 🚀congratulation on your successful task completed! 🎉👏🏻",
+                     icon: "/src/assets/task.jpg",
+                     vibrate: [200, 100, 200]
+                   }
+                 );
+                 Notification.onclick = () => {
+                   window.location.href =
+                     "https://tasklog-place.vercel.app/taskplace";
+                   location.href = "http://localhost:5173/taskplace";
+                 };
+               } else {
+                 alert("permission to send 'notification' not granted");
+               }
+             });
+        }
+        
+            });
 
-  const com=task.filter((item) =>
-  {
-    return item.completed
-  })
-  const completed=com.length
+     
+    }
+ handleDate();
+ 
+  
+  }, []);
+
+  const com = task.filter((item) => {
+    return item.completed;
+  });
+  const completed = com.length;
   const inp = task.filter((item) => {
     return !item.completed;
   });
-  const inprogress=inp.length
+  const inprogress = inp.length;
   return (
     <>
       <TaskShare.Provider
@@ -123,13 +133,14 @@ return tasks.id === id ? {...tasks, completed: !tasks.completed} : tasks;
           handleAddTasks,
           handleDelete,
           handleComplete,
-          completed,inprogress
+          completed,
+          inprogress
         }}
       >
         {children}
       </TaskShare.Provider>
     </>
   );
-  }
+};
 
 export default TaskContext;

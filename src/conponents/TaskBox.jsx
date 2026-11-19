@@ -1,4 +1,4 @@
-import {X} from "lucide-react";
+import {Delete, X} from "lucide-react";
 import React,{memo} from 'react'
 import { TaskShare } from '../context/TaskShare'
 import { useContext } from "react";
@@ -12,11 +12,11 @@ const TaskBox = memo(function TaskBox({
   priority,created
 }) {
   const {handleComplete, handleDelete} = useContext(TaskShare);
-
+const fin = new Date().toISOString().slice(0, 10);
   return (
     <>
       <div
-        className={`border border-black font-bold capitalize shadow-lg transition-transform hover:translate-1 shadow-stone-300  font-[arial,consolas] ${completed && "border-gray-100 text-gray-400"} ${dueDate === new Date().toLocaleDateString() && "border-gray-100 text-gray-400"} rounded-lg p-3 my-3 md:my-5 md:mx-auto w-full md:max-w-150`}
+        className={`border border-black font-bold capitalize shadow-lg transition-transform hover:translate-1 shadow-stone-300  font-[arial,consolas] ${completed && "border-gray-100 text-gray-400"} ${fin > dueDate  && "border-gray-100 text-gray-400"} rounded-lg p-3 my-3 md:my-5 md:mx-auto w-full md:max-w-150`}
       >
         <div className="flex justify-around gap-x-5 items-center my-2">
           <div className={`line-clamp-1 flex  items-center`}>
@@ -40,7 +40,7 @@ const TaskBox = memo(function TaskBox({
             onClick={() => handleComplete(id)}
             className={`${!completed ? "bg-blue-400  hover:bg-[blue] hover:scale-3d font-bold  " : "bg-[#09df09c7] hover:bg-[#0db70d] font-bold  hover:scale-105"} capitalize text-white shadow-lg cursor-pointer transition-all duration-300 rounded-full font-medium  p-2`}
           >
-            {!completed ? "in progress" : "completed"}
+            {!completed ? "InProgress" : "completed"}
           </button>{" "}
         </div>
 
