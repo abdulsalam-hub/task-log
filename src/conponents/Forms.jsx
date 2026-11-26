@@ -54,7 +54,8 @@ const Forms=() =>
           targetDate :{" "}
         </label>
         <input
-          title="task end duration"
+          title={`task end duration
+               i.e  mm-dd-yyyy`}
           value={dueDate}
           onChange={handleDueDate}
           type="date"
